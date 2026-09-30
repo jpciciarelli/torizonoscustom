@@ -16,7 +16,7 @@ input:
   easy-installer:
     # >> Choose one of the options (REQUIRED):
     # >> (1) Image as local folder or tarball.
-    local: torizon-docker-verdin-imx8mp-Tezi_7.3.0-devel-20250923175351+build.0.tar
+    local: torizon-docker-verdin-imx8mp-Tezi_7.8.0-devel-20260924151031+build.0.tar
     # >> (2) Remote file (optionally with a filename and or a sha256 checksum):
     # remote: "https://artifacts.toradex.com/.../torizon-core-docker-apalis-imx8-Tezi_5.1.0%2Bbuild.1.tar"
     # remote: "https://artifacts.toradex.com/.../torizon-core-docker-colibri-imx6-Tezi_5.0.0-devel-202009%2Bbuild.2.tar;filename=torizon-core-docker-colibri-imx6-Tezi_5.0.0-devel-202009+build.2.tar;sha256sum=368595fa3fb00af9604e70311de3b04df6b30b280deec2f8918c46f479026ddb"
@@ -49,12 +49,10 @@ customization:
     # >> Directories where to look for include files.
     include-dirs:
       # - device-trees/include/
-    # Folder that contains common kernel header files like gpio.h
       - linux/include
-    # Folder containing overlays included by verdin-imx8mp-dsi-7inch-overlay.dts
       - device-trees/overlays
     # >> Custom device tree source:
-    custom: linux/arch/arm64/boot/dts/freescale/imx8mp-verdin-wifi-ivy.dts
+    custom: linux/arch/arm64/boot/dts/freescale/imx8mp-verdin-wifi-mallow.dts
     # >> Device-tree overlays configuration:
     overlays:
       # >> Whether to ignore all overlays from the base image (or ostree
@@ -67,6 +65,7 @@ customization:
       # >> Overlays to add to output image.
       add:
         - device-trees/overlays/verdin-imx8mp_panel-cap-touch-7inch-dsi_overlay.dts
+        - device-trees/overlays/verdin-imx8mp-max98357a.dtso
   # kernel:
     # >> Custom kernel arguments.
     # arguments:
@@ -123,7 +122,7 @@ output:
     # >> Output directory of the customized image (REQUIRED):
     local: custom-torizon-docker-verdin-imx8mp
     # >> Information used by Toradex Easy Installer:
-    name: Torizon OS - DSI 7" Touch
+    name: "Torizon OS - DSI 7 Touch + MAX"
     # description: "My customized image (description)"
     # licence: files/custom-licence.html
     # release-notes: files/custom-release-notes.html

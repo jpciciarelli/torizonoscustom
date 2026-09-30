@@ -16,14 +16,13 @@ systemctl status docker-compose.service
 
 ### CAN0 autostart
 
-Copiar el archivo **can0.service** en /etc/systemd/system/can0.service.
-
-Luego ejecutar los siguientes comandos como root:
+Crear y editar el archivo `80-can-rules` para que refleje:
 
 ```
-systemctl daemon-reexec
-systemctl enable can0.service
-systemctl start can0.service
+$ cat /etc/udev/rules.d/80-can.rules
+ACTION=="add", SUBSYSTEM=="net", KERNEL=="can0", \
+  RUN+="/sbin/ip link set can0 type can bitrate 250000 restart-ms 100", \
+  RUN+="/sbin/ip link set can0 up"
 ```
 
 Verificar que la interfaz está habilitada:
