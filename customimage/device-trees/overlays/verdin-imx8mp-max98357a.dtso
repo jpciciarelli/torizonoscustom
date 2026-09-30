@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright 2024 carriertronic GmbH
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/imx8mp-clock.h>
+#include <dt-bindings/gpio/gpio.h>
+
+/ {
+	compatible = "toradex,verdin-imx8mp";
+};
+
+&{/} {
+
+	// Codec
+	codec_ext: max98357a {
+		compatible = "maxim,max98357a";
+		#sound-dai-cells = <0>;
+		sdmode-gpios = <&gpio4 2 GPIO_ACTIVE_HIGH>;
+	};
+
+  	// Sound-card definition
+	sound {
+		compatible = "simple-audio-card";
+		status = "okay";
+		simple-audio-card,name = "max98357a";
+
+		simple-audio-card,format = "i2s";
+		simple-audio-card,bitclock-master = <&dailink_master_cpu>;
+		simple-audio-card,frame-master = <&dailink_master_cpu>;
+
+		simple-audio-card,codec {
+			clocks = <&audio_blk_ctrl IMX8MP_CLK_AUDIOMIX_SAI1_MCLK1>;
+			sound-dai = <&codec_ext>;
+		};
+
+		dailink_master_cpu: simple-audio-card,cpu {
+			sound-dai = <&sai1>;
+		};
+	};
+ };
+
+/* VERDIN I2S_1 */
+&sai1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_sai1>;
+	assigned-clocks = <&clk IMX8MP_CLK_SAI1>;
+	assigned-clock-parents = <&clk IMX8MP_AUDIO_PLL1_OUT>;
+	assigned-clock-rates = <24576000>;
+	fsl,sai-mclk-direction-output;
+	status = "okay";
+};

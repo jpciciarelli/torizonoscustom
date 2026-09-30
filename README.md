@@ -60,29 +60,30 @@ Mantener la terminal con el historial de comandos de "Compilar Torizon OS sin mo
 
 `$ nano ~/build/conf/bblayers.conf`
 
-Con este comando, vamos a agregar la línea `${TOPDIR}/../layers/meta-customer \` al final del archivo bblayers.conf.
+Con este comando, vamos a agregar la línea `${TOPDIR}/../layers/meta-customer \` al final del archivo bblayers.conf, como última línea de `BBLAYERS = " \`.
 
 `$ mkdir -p ~/layers/meta-customer/recipes-kernel/linux/linux-toradex`
-
-`$ rm -rf ~/layers/meta-customer/`
 
 `$ bitbake -c kernel_configme virtual/kernel`
 
 `$ bitbake -c menuconfig virtual/kernel`
 
-Activar los módulos (seleccionando *) `Sequencer support` y `Sequencer dummy client`, ubicados en:
+Activar el módulo (seleccionando *) `Maxim MAX98357A CODEC`, ubicados en:
+
 ```
-Device Drivers  --->
-  Sound card support  --->
-    Advanced Linux Sound Architecture  --->
-      Sequencer support  --->
+Device Drivers
+ └── Sound card support
+      └── Advanced Linux Sound Architecture
+           └── ALSA for SoC audio support
+                └── CODEC drivers
+                     └── Maxim MAX98357A CODEC
 ```
 
 `$ bitbake -c diffconfig virtual/kernel`
 
-`$ cp ~/build/tmp/work/verdin_imx8mp-tdx-linux/linux-toradex/6.6.94+git/fragment.cfg ~/layers/meta-customer/recipes-kernel/linux/linux-toradex/fragment.cfg`
+`$ cp ~/build/tmp/work/verdin_imx8mp-tdx-linux/linux-toradex/6.6.147+git/fragment.cfg ~/layers/meta-customer/recipes-kernel/linux/linux-toradex/fragment.cfg`
 
-Copia el archivo `fragment.cfg` generado con `bitbake -c diffconfig` al layer personalizado.
+El comando anterior copia el archivo `fragment.cfg` generado con `bitbake -c diffconfig` al layer personalizado.
 
 `$ touch ~/layers/meta-customer/recipes-kernel/linux/linux-toradex%.bbappend`
 
@@ -130,7 +131,9 @@ En una terminal nueva:
 
 `$ git clone -b toradex_6.6-2.2.x-imx git://git.toradex.com/device-tree-overlays.git device-trees`
 
-`$ cp ~/build/deploy/images/verdin-imx8mp/torizon-docker-verdin-imx8mp-Tezi_7.3.0-devel-20250929182408+build.0.tar .`
+`$ cp ~/build/deploy/images/verdin-imx8mp/torizon-docker-verdin-imx8mp-Tezi_7.8.0-devel-20260924151031+build.0.tar .`
+
+En el comando anterior, la versión del Tezi y el número de compilación cambiarán.
 
 `$ source ../tcb-env-setup.sh`
 
